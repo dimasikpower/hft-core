@@ -5,14 +5,14 @@
 constexpr size_t CACHE_LINE_SIZE = 64;
 
 template <typename T, size_t Capacity>
-class spsc_queue_cached {
+class SPSCQueue {
     static_assert(Capacity > 0, "Capacity must be greater than 0");
     static_assert((Capacity & (Capacity - 1)) == 0, "Capacity must be a power of two");
 
 public:
-    spsc_queue_cached() = default;
-    spsc_queue_cached(const spsc_queue_cached&) = delete;
-    spsc_queue_cached& operator=(const spsc_queue_cached&) = delete;
+    SPSCQueue() = default;
+    SPSCQueue(const SPSCQueue&) = delete;
+    SPSCQueue& operator=(const SPSCQueue&) = delete;
 
     bool push(const T& item) {
         const size_t current_write = write_pos_.load(std::memory_order_relaxed);

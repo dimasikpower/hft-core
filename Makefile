@@ -1,6 +1,6 @@
 # hft-core/Makefile
 CXX = g++
-CXXFLAGS = -O3 -march=native -std=c++17 -DNDEBUG -Wall
+CXXFLAGS = -O3 -march=native -std=c++20 -DNDEBUG -Wall
 
 # Пути
 ORDERBOOK_INC = -Icore/orderbook/include
